@@ -1,0 +1,72 @@
+import { Buddy } from "@/types/buddy";
+
+export const BUDDIES: Buddy[] = [
+  {
+    id: "buddy-priya-sharma",
+    name: "Priya Sharma",
+    age: 24,
+    location: "Jaipur",
+    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+    rating: 4.8,
+    reviewCount: 124,
+    hobbies: ["Travel", "Food", "Music"],
+    interests: ["Travel", "Food", "Music"],
+    isOnline: true,
+    city: "Jaipur",
+    bio: "Passionate foodie and heritage lover. Born and brought up in the Pink City, I love introducing visitors to hidden kachori spots, vintage bazaar trails, and rooftop acoustic music evenings.",
+    languages: ["English", "Hindi", "Rajasthani"],
+    badges: ["Verified Buddy", "Food Specialist", "Jaipur Local"],
+    experienceCount: 38
+  },
+  {
+    id: "buddy-rohan-mehta",
+    name: "Rohan Mehta",
+    age: 26,
+    location: "Jaipur",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+    rating: 4.9,
+    reviewCount: 210,
+    hobbies: ["Sports", "Trekking", "Fitness"],
+    interests: ["Sports", "Trekking", "Fitness"],
+    isOnline: true,
+    city: "Jaipur",
+    bio: "Weekend trekker and sports enthusiast. Up for cycling tours around the Aravalis, sunrise jogs along Jal Mahal, or casual badminton & board game hangouts.",
+    languages: ["English", "Hindi"],
+    badges: ["Verified Buddy", "Super Buddy", "Active Trekker"],
+    experienceCount: 56
+  },
+  {
+    id: "buddy-ananya-singh",
+    name: "Ananya Singh",
+    age: 23,
+    location: "Jaipur",
+    image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80",
+    rating: 4.7,
+    reviewCount: 98,
+    hobbies: ["Photography", "Heritage", "Art"],
+    interests: ["Photography", "Heritage", "Art"],
+    isOnline: true,
+    city: "Jaipur",
+    bio: "Visual storyteller with a camera always in hand. Let's capture the golden hours at Hawa Mahal, navigate the blue alleys of old Jaipur, and photograph stunning architectural geometries.",
+    languages: ["English", "Hindi"],
+    badges: ["Verified Buddy", "Photo Guide"],
+    experienceCount: 29
+  },
+  {
+    id: "buddy-arjun-kapoor",
+    name: "Arjun Kapoor",
+    age: 27,
+    location: "Jaipur",
+    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80",
+    rating: 4.8,
+    reviewCount: 176,
+    hobbies: ["Adventure", "Camping", "Storytelling"],
+    interests: ["Adventure", "Camping", "Storytelling"],
+    isOnline: true,
+    city: "Jaipur",
+    bio: "Aravali trail hiker and campfire storyteller. Excited to meet fellow explorers, organize off-beat sunset treks near Nahargarh, and swap travel stories over chai.",
+    languages: ["English", "Hindi", "Punjabi"],
+    badges: ["Verified Buddy", "Outdoor Expert"],
+    experienceCount: 44
+  }
+];

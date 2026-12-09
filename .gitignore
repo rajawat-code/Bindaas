@@ -1,0 +1,54 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Cloudflare local development state
+.wrangler/
+
+# Local development and image-processing scripts
+/scratch/
+
+# Local UI QA screenshots
+/desktop.png
+/desktop_final.png
+/mobile_375.png
+/mobile_final.png
+/tablet_768.png
+/tablet_final.png
+/popout_*.png
+
+# Unused backup image
+/public/images/hero/branch-character-corrupt-backup.png
