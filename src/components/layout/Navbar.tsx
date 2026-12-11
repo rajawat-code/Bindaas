@@ -2,21 +2,18 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Search, Menu, X } from "lucide-react";
 import { Container } from "@/components/shared/Container";
-import { AuthModal } from "@/components/layout/AuthModal";
 import { NavbarSearch } from "@/components/layout/NavbarSearch";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const searchTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const [authModal, setAuthModal] = useState<{ open: boolean; mode: "login" | "signup" }>({
-    open: false,
-    mode: "login",
-  });
 
   const toggleDropdown = (name: string) => {
     setActiveDropdown((prev) => (prev === name ? null : name));
@@ -27,11 +24,6 @@ export function Navbar() {
     setActiveDropdown(null);
     setMobileMenuOpen(false);
     setSearchOpen((prev) => !prev);
-  };
-
-  const openAuth = (mode: "login" | "signup") => {
-    setAuthModal({ open: true, mode });
-    setMobileMenuOpen(false);
   };
 
   // Scroll lock when mobile drawer is open + Escape key & viewport resize handlers
@@ -243,21 +235,37 @@ export function Navbar() {
                 <Search className="w-5 h-5" />
               </button>
 
-              <button
-                type="button"
-                onClick={() => openAuth("login")}
-                className="px-5 py-2 rounded-full text-sm font-medium text-gray-700 hover:text-gray-900 border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 transition shadow-sm"
+              <Link
+                href="/login"
+                onClick={() => {
+                  setActiveDropdown(null);
+                  setSearchOpen(false);
+                }}
+                className={cn(
+                  "px-5 py-2 rounded-full text-sm font-medium border transition shadow-sm",
+                  pathname === "/login"
+                    ? "text-orange-600 border-orange-300 bg-orange-50/70"
+                    : "text-gray-700 hover:text-gray-900 border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50"
+                )}
               >
                 Login
-              </button>
+              </Link>
 
-              <button
-                type="button"
-                onClick={() => openAuth("signup")}
-                className="px-5 py-2 rounded-full text-sm font-semibold text-white bg-orange-500 hover:bg-orange-600 transition shadow-sm shadow-orange-500/25 active:scale-95"
+              <Link
+                href="/signup"
+                onClick={() => {
+                  setActiveDropdown(null);
+                  setSearchOpen(false);
+                }}
+                className={cn(
+                  "px-5 py-2 rounded-full text-sm font-semibold text-white transition shadow-sm shadow-orange-500/25 active:scale-95",
+                  pathname === "/signup"
+                    ? "bg-orange-600 ring-2 ring-orange-500/30"
+                    : "bg-orange-500 hover:bg-orange-600"
+                )}
               >
                 Sign Up
-              </button>
+              </Link>
             </div>
 
             {/* Mobile & Tablet Header Controls (Visible on < xl) */}
@@ -412,22 +420,32 @@ export function Navbar() {
           </nav>
         </div>
 
-        {/* Drawer Footer: Auth Buttons */}
+        {/* Drawer Footer: Auth Links */}
         <div className="pt-4 border-t border-gray-100 mt-auto">
-          <button
-            type="button"
-            onClick={() => openAuth("login")}
-            className="w-full py-2.5 border border-gray-200 text-gray-800 rounded-xl text-sm font-bold hover:bg-gray-50 transition-colors"
+          <Link
+            href="/login"
+            onClick={() => setMobileMenuOpen(false)}
+            className={cn(
+              "block w-full py-2.5 text-center border rounded-xl text-sm font-bold transition-colors",
+              pathname === "/login"
+                ? "border-orange-300 bg-orange-50 text-orange-600"
+                : "border-gray-200 text-gray-800 hover:bg-gray-50"
+            )}
           >
             Login
-          </button>
-          <button
-            type="button"
-            onClick={() => openAuth("signup")}
-            className="w-full py-2.5 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-sm font-bold mt-3 shadow-md transition-all active:scale-[0.98]"
+          </Link>
+          <Link
+            href="/signup"
+            onClick={() => setMobileMenuOpen(false)}
+            className={cn(
+              "block w-full py-2.5 text-center text-white rounded-xl text-sm font-bold mt-3 shadow-md transition-all active:scale-[0.98]",
+              pathname === "/signup"
+                ? "bg-orange-600"
+                : "bg-orange-500 hover:bg-orange-600"
+            )}
           >
             Sign Up
-          </button>
+          </Link>
         </div>
       </aside>
 
@@ -436,13 +454,6 @@ export function Navbar() {
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
         restoreFocusTo={searchTriggerRef.current}
-      />
-
-      {/* Auth Modal */}
-      <AuthModal
-        isOpen={authModal.open}
-        initialMode={authModal.mode}
-        onClose={() => setAuthModal({ open: false, mode: "login" })}
       />
     </>
   );
