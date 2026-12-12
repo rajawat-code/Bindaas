@@ -107,12 +107,12 @@ export function SignupForm() {
       {isSubmitted && (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-xl border border-orange-200 bg-orange-50/70 p-3.5 text-sm text-gray-800"
+          className="flex items-start gap-2.5 rounded-xl border-[1.5px] border-gray-800/80 bg-orange-50/80 p-3.5 text-sm text-gray-900 shadow-[0_6px_16px_-6px_rgba(249,115,22,0.22)]"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-orange-500 mt-0.5" aria-hidden="true" />
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-orange-600 mt-0.5" aria-hidden="true" />
           <p className="text-xs sm:text-sm leading-relaxed">
             Account details validated for{" "}
-            <span className="font-semibold text-gray-900">
+            <span className="font-bold text-gray-950">
               {values.firstName.trim()} {values.lastName.trim()}
             </span>
             . Backend signup is not enabled yet.
@@ -208,16 +208,16 @@ export function SignupForm() {
 
       <button
         type="submit"
-        className="w-full rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-orange-500/20 transition-all duration-200 hover:bg-orange-600 active:scale-[0.99] focus:outline-none focus:ring-4 focus:ring-orange-500/20 mt-2"
+        className="mt-2 w-full rounded-xl border border-gray-900/85 bg-gradient-to-b from-orange-500 to-orange-600 px-5 py-3 text-sm font-bold text-white shadow-[0_3px_0_0_rgba(17,24,39,0.85),0_10px_22px_-6px_rgba(249,115,22,0.4),inset_0_1px_0_rgba(255,255,255,0.25)] transition-all duration-150 hover:-translate-y-0.5 hover:from-orange-500 hover:to-orange-700 hover:shadow-[0_5px_0_0_rgba(17,24,39,0.9),0_14px_26px_-6px_rgba(249,115,22,0.48),inset_0_1px_0_rgba(255,255,255,0.3)] active:translate-y-[2px] active:shadow-[0_1px_0_0_rgba(17,24,39,0.9),0_4px_10px_-4px_rgba(249,115,22,0.35)] focus:outline-none focus:ring-4 focus:ring-orange-500/25"
       >
         Create Account
       </button>
 
-      <p className="pt-2 text-center text-sm text-gray-600">
+      <p className="pt-2 text-center text-sm font-medium text-gray-700">
         Already have an account?{" "}
         <Link
           href="/login"
-          className="font-semibold text-orange-500 hover:text-orange-600 transition-colors duration-200"
+          className="font-bold text-orange-600 underline decoration-orange-300 underline-offset-4 hover:text-orange-700 hover:decoration-orange-600 transition-colors duration-200"
         >
           Login
         </Link>
