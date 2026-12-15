@@ -23,6 +23,10 @@ export function validateRequiredName(value: string, label: string): string | und
   return undefined;
 }
 
+export function validateFullName(fullName: string): string | undefined {
+  return validateRequiredName(fullName, "Full name");
+}
+
 export function validateMobileNumber(mobile: string): string | undefined {
   const trimmed = mobile.trim();
   if (!trimmed) return "Mobile number is required.";

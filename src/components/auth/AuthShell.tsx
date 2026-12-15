@@ -40,7 +40,7 @@ export function BindaasBuddyMark({ className = "h-10 w-10" }: { className?: stri
   return (
     <div
       className={cn(
-        "inline-flex items-center justify-center rounded-2xl border border-gray-900/85 bg-gradient-to-b from-orange-400 to-orange-600 text-white shadow-[0_6px_14px_-4px_rgba(249,115,22,0.45),0_2px_0_0_rgba(17,24,39,0.85),inset_0_1px_0_rgba(255,255,255,0.35)]",
+        "inline-flex items-center justify-center rounded-2xl border border-orange-600/20 bg-gradient-to-b from-orange-400 to-orange-600 text-white shadow-[0_8px_18px_-4px_rgba(249,115,22,0.42),inset_0_1px_0_rgba(255,255,255,0.35)]",
         className
       )}
       aria-hidden="true"
@@ -84,7 +84,7 @@ export function AuthShell({ mode, title, subtitle, children }: AuthShellProps) {
                     <span className="text-2xl font-black text-gray-900">Bindaas</span>
                     <span className="text-2xl font-black text-orange-500">Buddy</span>
                   </div>
-                  <span className="text-[11px] font-semibold text-gray-600 -mt-0.5">
+                  <span className="text-[11px] font-semibold text-gray-500 -mt-0.5">
                     Your City &amp; Activity Partner
                   </span>
                 </div>
@@ -104,7 +104,7 @@ export function AuthShell({ mode, title, subtitle, children }: AuthShellProps) {
               <div
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute -top-1 -left-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-gray-800/85 bg-white/95 backdrop-blur-sm px-3 py-1.5 text-xs font-bold text-gray-900 shadow-[0_10px_22px_-6px_rgba(17,24,39,0.16),0_2px_0_0_rgba(249,115,22,0.85)]",
+                  "pointer-events-none absolute -top-1 -left-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-gray-200/90 bg-white/95 backdrop-blur-sm px-3 py-1.5 text-xs font-bold text-gray-800 shadow-[0_12px_24px_-6px_rgba(17,24,39,0.12),0_4px_10px_-2px_rgba(249,115,22,0.14)]",
                   styles.floatSlow
                 )}
               >
@@ -115,7 +115,7 @@ export function AuthShell({ mode, title, subtitle, children }: AuthShellProps) {
               <div
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute -bottom-1 -right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-gray-800/85 bg-white/95 backdrop-blur-sm px-3 py-1.5 text-xs font-bold text-gray-900 shadow-[0_10px_22px_-6px_rgba(17,24,39,0.16),0_2px_0_0_rgba(17,24,39,0.85)]",
+                  "pointer-events-none absolute -bottom-1 -right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-gray-200/90 bg-white/95 backdrop-blur-sm px-3 py-1.5 text-xs font-bold text-gray-800 shadow-[0_12px_24px_-6px_rgba(17,24,39,0.12),0_4px_10px_-2px_rgba(17,24,39,0.06)]",
                   styles.floatDelayed
                 )}
               >
@@ -123,7 +123,7 @@ export function AuthShell({ mode, title, subtitle, children }: AuthShellProps) {
                 <span>City Exploration</span>
               </div>
 
-              <div className="relative overflow-hidden rounded-2xl border-[1.5px] border-gray-800/85 bg-white shadow-[0_18px_38px_-14px_rgba(17,24,39,0.2),0_4px_0_0_rgba(17,24,39,0.8)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_44px_-14px_rgba(249,115,22,0.2),0_5px_0_0_rgba(17,24,39,0.85)]">
+              <div className="relative overflow-hidden rounded-2xl border border-gray-200/90 bg-white shadow-[0_18px_38px_-14px_rgba(17,24,39,0.16),0_6px_14px_-6px_rgba(17,24,39,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_46px_-14px_rgba(249,115,22,0.18),0_10px_20px_-8px_rgba(17,24,39,0.1)]">
                 <div className="relative h-44 w-full">
                   <Image
                     src="/images/city-exploration.jpg"
@@ -155,16 +155,16 @@ export function AuthShell({ mode, title, subtitle, children }: AuthShellProps) {
                 return (
                   <div
                     key={item.label}
-                    className="flex items-start gap-3 rounded-2xl border-[1.5px] border-gray-800/80 bg-white p-3.5 shadow-[0_8px_18px_-8px_rgba(17,24,39,0.14),0_2px_0_0_rgba(17,24,39,0.75)] transition-all duration-200 hover:-translate-y-1 hover:border-orange-500 hover:shadow-[0_14px_26px_-8px_rgba(249,115,22,0.22),0_3px_0_0_#f97316]"
+                    className="flex items-start gap-3 rounded-2xl border border-gray-200/90 bg-white p-3.5 shadow-[0_8px_20px_-8px_rgba(17,24,39,0.1),0_2px_6px_-2px_rgba(17,24,39,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_14px_28px_-8px_rgba(249,115,22,0.18),0_6px_12px_-4px_rgba(17,24,39,0.06)]"
                   >
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-orange-200/80 bg-gradient-to-b from-orange-50 to-orange-100/70 text-orange-500 shadow-inner">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-gray-950 truncate">
+                      <p className="text-xs font-bold text-gray-900 truncate">
                         {item.label}
                       </p>
-                      <p className="text-[11px] text-gray-600 truncate mt-0.5">
+                      <p className="text-[11px] text-gray-500 truncate mt-0.5">
                         {item.meta}
                       </p>
                     </div>
@@ -175,7 +175,7 @@ export function AuthShell({ mode, title, subtitle, children }: AuthShellProps) {
 
             {/* Trust Note */}
             <div className="hidden lg:flex items-center gap-2.5 text-xs font-medium text-gray-600">
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-gray-800/75 bg-orange-50 text-orange-500 shadow-sm">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-orange-200/80 bg-orange-50 text-orange-500 shadow-sm">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
               <span>A friendly activity companion marketplace — strictly platonic and community-first.</span>
@@ -188,13 +188,13 @@ export function AuthShell({ mode, title, subtitle, children }: AuthShellProps) {
               {/* Soft 3D Layered Backplate */}
               <div
                 aria-hidden="true"
-                className="hidden sm:block absolute inset-0 translate-x-2 translate-y-2 rounded-3xl border border-gray-800/25 bg-gradient-to-br from-orange-50/85 via-white to-gray-100/75 shadow-[0_18px_40px_-14px_rgba(249,115,22,0.16)]"
+                className="hidden sm:block absolute inset-0 translate-x-2 translate-y-2 rounded-3xl border border-gray-200/75 bg-gradient-to-br from-orange-50/75 via-white to-gray-50/90 shadow-[0_18px_40px_-14px_rgba(249,115,22,0.12)]"
               />
 
               {/* Primary White Soft-3D Form Card */}
               <div
                 className={cn(
-                  "relative rounded-3xl border-[1.5px] border-gray-800/85 bg-white p-6 sm:p-8 lg:p-10",
+                  "relative rounded-3xl border border-gray-200/90 bg-white p-6 sm:p-8 lg:p-10",
                   styles.card3d,
                   styles.cardEnter
                 )}
@@ -203,7 +203,7 @@ export function AuthShell({ mode, title, subtitle, children }: AuthShellProps) {
                 <div
                   role="navigation"
                   aria-label="Authentication pages"
-                  className="mb-6 grid grid-cols-2 gap-1.5 rounded-2xl border-[1.5px] border-gray-800/80 bg-gray-50/90 p-1 shadow-inner"
+                  className="mb-6 grid grid-cols-2 gap-1.5 rounded-2xl border border-gray-200/90 bg-gray-100/75 p-1 shadow-inner"
                 >
                   <Link
                     href="/login"
@@ -211,8 +211,8 @@ export function AuthShell({ mode, title, subtitle, children }: AuthShellProps) {
                     className={cn(
                       "rounded-xl py-2 text-center text-xs sm:text-sm font-bold transition-all duration-200",
                       mode === "login"
-                        ? "border border-gray-900/85 bg-gradient-to-b from-orange-400 to-orange-600 text-white shadow-[0_4px_12px_-3px_rgba(249,115,22,0.45),0_2px_0_0_rgba(17,24,39,0.85),inset_0_1px_0_rgba(255,255,255,0.25)]"
-                        : "border border-transparent text-gray-700 hover:bg-white hover:text-gray-950"
+                        ? "border border-orange-500/30 bg-gradient-to-b from-orange-400 to-orange-600 text-white shadow-[0_6px_14px_-3px_rgba(249,115,22,0.42),inset_0_1px_0_rgba(255,255,255,0.28)]"
+                        : "border border-transparent text-gray-600 hover:bg-white/80 hover:text-gray-900"
                     )}
                   >
                     Login
@@ -223,8 +223,8 @@ export function AuthShell({ mode, title, subtitle, children }: AuthShellProps) {
                     className={cn(
                       "rounded-xl py-2 text-center text-xs sm:text-sm font-bold transition-all duration-200",
                       mode === "signup"
-                        ? "border border-gray-900/85 bg-gradient-to-b from-orange-400 to-orange-600 text-white shadow-[0_4px_12px_-3px_rgba(249,115,22,0.45),0_2px_0_0_rgba(17,24,39,0.85),inset_0_1px_0_rgba(255,255,255,0.25)]"
-                        : "border border-transparent text-gray-700 hover:bg-white hover:text-gray-950"
+                        ? "border border-orange-500/30 bg-gradient-to-b from-orange-400 to-orange-600 text-white shadow-[0_6px_14px_-3px_rgba(249,115,22,0.42),inset_0_1px_0_rgba(255,255,255,0.28)]"
+                        : "border border-transparent text-gray-600 hover:bg-white/80 hover:text-gray-900"
                     )}
                   >
                     Sign Up
@@ -232,7 +232,7 @@ export function AuthShell({ mode, title, subtitle, children }: AuthShellProps) {
                 </div>
 
                 <div className="mb-6 space-y-1.5">
-                  <div className="inline-flex items-center gap-1.5 rounded-full border border-gray-800/75 bg-orange-50/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-600 shadow-sm">
+                  <div className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-600 shadow-sm">
                     <Users className="h-3 w-3" aria-hidden="true" />
                     <span>BindaasBuddy Community</span>
                   </div>

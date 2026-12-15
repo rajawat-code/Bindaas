@@ -6,14 +6,13 @@ import { User, Mail, Phone, Lock, CheckCircle2 } from "lucide-react";
 import { FormField } from "@/components/auth/FormField";
 import {
   validateEmail,
+  validateFullName,
   validateMobileNumber,
   validatePassword,
-  validateRequiredName,
 } from "@/components/auth/validation";
 
 interface SignupValues {
-  firstName: string;
-  lastName: string;
+  fullName: string;
   email: string;
   mobile: string;
   password: string;
@@ -30,8 +29,7 @@ function validateConfirmPassword(password: string, confirmPassword: string): str
 
 export function SignupForm() {
   const [values, setValues] = useState<SignupValues>({
-    firstName: "",
-    lastName: "",
+    fullName: "",
     email: "",
     mobile: "",
     password: "",
@@ -48,10 +46,8 @@ export function SignupForm() {
     nextValues: SignupValues
   ): string | undefined => {
     switch (field) {
-      case "firstName":
-        return validateRequiredName(value, "First name");
-      case "lastName":
-        return validateRequiredName(value, "Last name");
+      case "fullName":
+        return validateFullName(value);
       case "email":
         return validateEmail(value);
       case "mobile":
@@ -88,8 +84,7 @@ export function SignupForm() {
     e.preventDefault();
 
     const nextErrors: SignupErrors = {
-      firstName: validateRequiredName(values.firstName, "First name"),
-      lastName: validateRequiredName(values.lastName, "Last name"),
+      fullName: validateFullName(values.fullName),
       email: validateEmail(values.email),
       mobile: validateMobileNumber(values.mobile),
       password: validatePassword(values.password),
@@ -107,46 +102,29 @@ export function SignupForm() {
       {isSubmitted && (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-xl border-[1.5px] border-gray-800/80 bg-orange-50/80 p-3.5 text-sm text-gray-900 shadow-[0_6px_16px_-6px_rgba(249,115,22,0.22)]"
+          className="flex items-start gap-2.5 rounded-xl border border-orange-200 bg-orange-50/85 p-3.5 text-sm text-gray-800 shadow-[0_8px_18px_-6px_rgba(249,115,22,0.16)]"
         >
           <CheckCircle2 className="h-4 w-4 shrink-0 text-orange-600 mt-0.5" aria-hidden="true" />
           <p className="text-xs sm:text-sm leading-relaxed">
             Account details validated for{" "}
-            <span className="font-bold text-gray-950">
-              {values.firstName.trim()} {values.lastName.trim()}
-            </span>
-            . Backend signup is not enabled yet.
+            <span className="font-bold text-gray-950">{values.fullName.trim()}</span>.
+            Backend signup is not enabled yet.
           </p>
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <FormField
-          label="First Name"
-          type="text"
-          name="firstName"
-          autoComplete="given-name"
-          placeholder="Aarav"
-          value={values.firstName}
-          onChange={handleChange("firstName")}
-          error={errors.firstName}
-          leftIcon={<User className="h-4 w-4" aria-hidden="true" />}
-          required
-        />
-
-        <FormField
-          label="Last Name"
-          type="text"
-          name="lastName"
-          autoComplete="family-name"
-          placeholder="Sharma"
-          value={values.lastName}
-          onChange={handleChange("lastName")}
-          error={errors.lastName}
-          leftIcon={<User className="h-4 w-4" aria-hidden="true" />}
-          required
-        />
-      </div>
+      <FormField
+        label="Full Name"
+        type="text"
+        name="fullName"
+        autoComplete="name"
+        placeholder="Aarav Sharma"
+        value={values.fullName}
+        onChange={handleChange("fullName")}
+        error={errors.fullName}
+        leftIcon={<User className="h-4 w-4" aria-hidden="true" />}
+        required
+      />
 
       <FormField
         label="Email Address"
@@ -208,12 +186,12 @@ export function SignupForm() {
 
       <button
         type="submit"
-        className="mt-2 w-full rounded-xl border border-gray-900/85 bg-gradient-to-b from-orange-500 to-orange-600 px-5 py-3 text-sm font-bold text-white shadow-[0_3px_0_0_rgba(17,24,39,0.85),0_10px_22px_-6px_rgba(249,115,22,0.4),inset_0_1px_0_rgba(255,255,255,0.25)] transition-all duration-150 hover:-translate-y-0.5 hover:from-orange-500 hover:to-orange-700 hover:shadow-[0_5px_0_0_rgba(17,24,39,0.9),0_14px_26px_-6px_rgba(249,115,22,0.48),inset_0_1px_0_rgba(255,255,255,0.3)] active:translate-y-[2px] active:shadow-[0_1px_0_0_rgba(17,24,39,0.9),0_4px_10px_-4px_rgba(249,115,22,0.35)] focus:outline-none focus:ring-4 focus:ring-orange-500/25"
+        className="mt-2 w-full rounded-xl border border-orange-600/35 bg-gradient-to-b from-orange-400 via-orange-500 to-orange-600 px-5 py-3 text-sm font-bold text-white shadow-[0_4px_0_0_#c2410c,0_12px_24px_-6px_rgba(249,115,22,0.38),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all duration-150 hover:-translate-y-0.5 hover:from-orange-500 hover:to-orange-700 hover:shadow-[0_6px_0_0_#c2410c,0_16px_30px_-6px_rgba(249,115,22,0.48),inset_0_1px_0_rgba(255,255,255,0.35)] active:translate-y-[2px] active:shadow-[0_2px_0_0_#c2410c,0_6px_12px_-4px_rgba(249,115,22,0.35)] focus:outline-none focus:ring-4 focus:ring-orange-500/25"
       >
         Create Account
       </button>
 
-      <p className="pt-2 text-center text-sm font-medium text-gray-700">
+      <p className="pt-2 text-center text-sm font-medium text-gray-600">
         Already have an account?{" "}
         <Link
           href="/login"
