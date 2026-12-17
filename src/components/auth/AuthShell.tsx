@@ -7,9 +7,10 @@ import { cn } from "@/lib/utils";
 import styles from "@/components/auth/auth.module.css";
 
 interface AuthShellProps {
-  mode: "login" | "signup";
+  mode: "login" | "signup" | "recovery";
   title: string;
   subtitle: string;
+  badgeLabel?: string;
   children: React.ReactNode;
 }
 
@@ -64,7 +65,13 @@ export function BindaasBuddyMark({ className = "h-10 w-10" }: { className?: stri
   );
 }
 
-export function AuthShell({ mode, title, subtitle, children }: AuthShellProps) {
+export function AuthShell({
+  mode,
+  title,
+  subtitle,
+  badgeLabel = "BindaasBuddy Community",
+  children,
+}: AuthShellProps) {
   return (
     <div className="min-h-screen flex flex-col bg-white text-gray-900">
       <Navbar />
@@ -199,42 +206,44 @@ export function AuthShell({ mode, title, subtitle, children }: AuthShellProps) {
                   styles.cardEnter
                 )}
               >
-                {/* Interactive Mode Switcher for Smooth Login <-> Signup Navigation */}
-                <div
-                  role="navigation"
-                  aria-label="Authentication pages"
-                  className="mb-6 grid grid-cols-2 gap-1.5 rounded-2xl border border-gray-200/90 bg-gray-100/75 p-1 shadow-inner"
-                >
-                  <Link
-                    href="/login"
-                    aria-current={mode === "login" ? "page" : undefined}
-                    className={cn(
-                      "rounded-xl py-2 text-center text-xs sm:text-sm font-bold transition-all duration-200",
-                      mode === "login"
-                        ? "border border-orange-500/30 bg-gradient-to-b from-orange-400 to-orange-600 text-white shadow-[0_6px_14px_-3px_rgba(249,115,22,0.42),inset_0_1px_0_rgba(255,255,255,0.28)]"
-                        : "border border-transparent text-gray-600 hover:bg-white/80 hover:text-gray-900"
-                    )}
+                {/* Interactive Mode Switcher for Login <-> Signup Navigation */}
+                {mode !== "recovery" && (
+                  <div
+                    role="navigation"
+                    aria-label="Authentication pages"
+                    className="mb-6 grid grid-cols-2 gap-1.5 rounded-2xl border border-gray-200/90 bg-gray-100/75 p-1 shadow-inner"
                   >
-                    Login
-                  </Link>
-                  <Link
-                    href="/signup"
-                    aria-current={mode === "signup" ? "page" : undefined}
-                    className={cn(
-                      "rounded-xl py-2 text-center text-xs sm:text-sm font-bold transition-all duration-200",
-                      mode === "signup"
-                        ? "border border-orange-500/30 bg-gradient-to-b from-orange-400 to-orange-600 text-white shadow-[0_6px_14px_-3px_rgba(249,115,22,0.42),inset_0_1px_0_rgba(255,255,255,0.28)]"
-                        : "border border-transparent text-gray-600 hover:bg-white/80 hover:text-gray-900"
-                    )}
-                  >
-                    Sign Up
-                  </Link>
-                </div>
+                    <Link
+                      href="/login"
+                      aria-current={mode === "login" ? "page" : undefined}
+                      className={cn(
+                        "rounded-xl py-2 text-center text-xs sm:text-sm font-bold transition-all duration-200",
+                        mode === "login"
+                          ? "border border-orange-500/30 bg-gradient-to-b from-orange-400 to-orange-600 text-white shadow-[0_6px_14px_-3px_rgba(249,115,22,0.42),inset_0_1px_0_rgba(255,255,255,0.28)]"
+                          : "border border-transparent text-gray-600 hover:bg-white/80 hover:text-gray-900"
+                      )}
+                    >
+                      Login
+                    </Link>
+                    <Link
+                      href="/signup"
+                      aria-current={mode === "signup" ? "page" : undefined}
+                      className={cn(
+                        "rounded-xl py-2 text-center text-xs sm:text-sm font-bold transition-all duration-200",
+                        mode === "signup"
+                          ? "border border-orange-500/30 bg-gradient-to-b from-orange-400 to-orange-600 text-white shadow-[0_6px_14px_-3px_rgba(249,115,22,0.42),inset_0_1px_0_rgba(255,255,255,0.28)]"
+                          : "border border-transparent text-gray-600 hover:bg-white/80 hover:text-gray-900"
+                      )}
+                    >
+                      Sign Up
+                    </Link>
+                  </div>
+                )}
 
                 <div className="mb-6 space-y-1.5">
                   <div className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-600 shadow-sm">
                     <Users className="h-3 w-3" aria-hidden="true" />
-                    <span>BindaasBuddy Community</span>
+                    <span>{badgeLabel}</span>
                   </div>
                   <h2 className="text-2xl font-extrabold tracking-tight text-gray-950 pt-1">
                     {title}

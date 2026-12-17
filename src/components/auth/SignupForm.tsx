@@ -2,14 +2,17 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { User, Mail, Phone, Lock, CheckCircle2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { User, Mail, Phone, Lock, Loader2 } from "lucide-react";
 import { FormField } from "@/components/auth/FormField";
 import {
+  validateConfirmPassword,
   validateEmail,
   validateFullName,
   validateMobileNumber,
-  validatePassword,
+  validateStrongPassword,
 } from "@/components/auth/validation";
+import { createOtpSession } from "@/components/auth/authSession";
 
 interface SignupValues {
   fullName: string;
@@ -21,13 +24,8 @@ interface SignupValues {
 
 type SignupErrors = Partial<Record<keyof SignupValues, string>>;
 
-function validateConfirmPassword(password: string, confirmPassword: string): string | undefined {
-  if (!confirmPassword) return "Please confirm your password.";
-  if (confirmPassword !== password) return "Passwords do not match.";
-  return undefined;
-}
-
 export function SignupForm() {
+  const router = useRouter();
   const [values, setValues] = useState<SignupValues>({
     fullName: "",
     email: "",
@@ -38,7 +36,7 @@ export function SignupForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errors, setErrors] = useState<SignupErrors>({});
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const validateSingleField = (
     field: keyof SignupValues,
@@ -53,7 +51,7 @@ export function SignupForm() {
       case "mobile":
         return validateMobileNumber(value);
       case "password":
-        return validatePassword(value);
+        return validateStrongPassword(value);
       case "confirmPassword":
         return validateConfirmPassword(nextValues.password, value);
     }
@@ -64,7 +62,6 @@ export function SignupForm() {
       const value = e.target.value;
       const nextValues = { ...values, [field]: value };
       setValues(nextValues);
-      setIsSubmitted(false);
 
       if (errors[field] || (field === "password" && errors.confirmPassword)) {
         setErrors((prev) => ({
@@ -82,37 +79,38 @@ export function SignupForm() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     const nextErrors: SignupErrors = {
       fullName: validateFullName(values.fullName),
       email: validateEmail(values.email),
       mobile: validateMobileNumber(values.mobile),
-      password: validatePassword(values.password),
+      password: validateStrongPassword(values.password),
       confirmPassword: validateConfirmPassword(values.password, values.confirmPassword),
     };
 
     setErrors(nextErrors);
 
     const hasErrors = Object.values(nextErrors).some(Boolean);
-    setIsSubmitted(!hasErrors);
+    if (hasErrors) return;
+
+    setIsSubmitting(true);
+
+    // Store only non-sensitive flow metadata (never store plain-text password)
+    createOtpSession({
+      purpose: "signup",
+      email: values.email,
+      fullName: values.fullName,
+      mobile: values.mobile,
+    });
+
+    window.setTimeout(() => {
+      router.push("/signup/verify-otp");
+    }, 450);
   };
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
-      {isSubmitted && (
-        <div
-          role="status"
-          className="flex items-start gap-2.5 rounded-xl border border-orange-200 bg-orange-50/85 p-3.5 text-sm text-gray-800 shadow-[0_8px_18px_-6px_rgba(249,115,22,0.16)]"
-        >
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-orange-600 mt-0.5" aria-hidden="true" />
-          <p className="text-xs sm:text-sm leading-relaxed">
-            Account details validated for{" "}
-            <span className="font-bold text-gray-950">{values.fullName.trim()}</span>.
-            Backend signup is not enabled yet.
-          </p>
-        </div>
-      )}
-
       <FormField
         label="Full Name"
         type="text"
@@ -123,19 +121,6 @@ export function SignupForm() {
         onChange={handleChange("fullName")}
         error={errors.fullName}
         leftIcon={<User className="h-4 w-4" aria-hidden="true" />}
-        required
-      />
-
-      <FormField
-        label="Email Address"
-        type="email"
-        name="email"
-        autoComplete="email"
-        placeholder="you@example.com"
-        value={values.email}
-        onChange={handleChange("email")}
-        error={errors.email}
-        leftIcon={<Mail className="h-4 w-4" aria-hidden="true" />}
         required
       />
 
@@ -152,12 +137,25 @@ export function SignupForm() {
         required
       />
 
+      <FormField
+        label="Email Address"
+        type="email"
+        name="email"
+        autoComplete="email"
+        placeholder="you@example.com"
+        value={values.email}
+        onChange={handleChange("email")}
+        error={errors.email}
+        leftIcon={<Mail className="h-4 w-4" aria-hidden="true" />}
+        required
+      />
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <FormField
           label="Password"
           name="password"
           autoComplete="new-password"
-          placeholder="Min. 6 characters"
+          placeholder="Min. 8 chars & number"
           value={values.password}
           onChange={handleChange("password")}
           error={errors.password}
@@ -186,9 +184,11 @@ export function SignupForm() {
 
       <button
         type="submit"
-        className="mt-2 w-full rounded-xl border border-orange-600/35 bg-gradient-to-b from-orange-400 via-orange-500 to-orange-600 px-5 py-3 text-sm font-bold text-white shadow-[0_4px_0_0_#c2410c,0_12px_24px_-6px_rgba(249,115,22,0.38),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all duration-150 hover:-translate-y-0.5 hover:from-orange-500 hover:to-orange-700 hover:shadow-[0_6px_0_0_#c2410c,0_16px_30px_-6px_rgba(249,115,22,0.48),inset_0_1px_0_rgba(255,255,255,0.35)] active:translate-y-[2px] active:shadow-[0_2px_0_0_#c2410c,0_6px_12px_-4px_rgba(249,115,22,0.35)] focus:outline-none focus:ring-4 focus:ring-orange-500/25"
+        disabled={isSubmitting}
+        className="mt-2 w-full inline-flex items-center justify-center gap-2 rounded-xl border border-orange-600/35 bg-gradient-to-b from-orange-400 via-orange-500 to-orange-600 px-5 py-3 text-sm font-bold text-white shadow-[0_4px_0_0_#c2410c,0_12px_24px_-6px_rgba(249,115,22,0.38),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all duration-150 hover:-translate-y-0.5 hover:from-orange-500 hover:to-orange-700 hover:shadow-[0_6px_0_0_#c2410c,0_16px_30px_-6px_rgba(249,115,22,0.48),inset_0_1px_0_rgba(255,255,255,0.35)] active:translate-y-[2px] active:shadow-[0_2px_0_0_#c2410c,0_6px_12px_-4px_rgba(249,115,22,0.35)] focus:outline-none focus:ring-4 focus:ring-orange-500/25 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0"
       >
-        Create Account
+        {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+        <span>{isSubmitting ? "Sending verification code..." : "Create Account"}</span>
       </button>
 
       <p className="pt-2 text-center text-sm font-medium text-gray-600">

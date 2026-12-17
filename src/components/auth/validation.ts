@@ -16,6 +16,26 @@ export function validatePassword(password: string, minLength = 6): string | unde
   return undefined;
 }
 
+export function validateStrongPassword(password: string): string | undefined {
+  if (!password) return "Password is required.";
+  if (password.length < 8) {
+    return "Password must be at least 8 characters.";
+  }
+  if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) {
+    return "Include at least one letter and one number.";
+  }
+  return undefined;
+}
+
+export function validateConfirmPassword(
+  password: string,
+  confirmPassword: string
+): string | undefined {
+  if (!confirmPassword) return "Please confirm your password.";
+  if (confirmPassword !== password) return "Passwords do not match.";
+  return undefined;
+}
+
 export function validateRequiredName(value: string, label: string): string | undefined {
   const trimmed = value.trim();
   if (!trimmed) return `${label} is required.`;
